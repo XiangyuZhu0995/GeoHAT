@@ -1,0 +1,40 @@
+seed: 0
+
+algo:
+  name: geohat
+
+  lr: 1e-4
+  batch_size: 64
+
+  obs_horizon: 1
+  act_horizon: 8
+  pred_horizon: 16
+
+  # Dataset
+  data_dir_fp: ~/.maniskill/data/scene_datasets/replica_cad_dataset/rearrange-dataset/set_table/pick/013_apple.h5
+  trajs_per_obj: all
+  max_image_cache_size: all # 100_000 is a safe num for about 64 GiB system memory
+  num_dataload_workers: 0
+  truncate_trajectories_at_success: True
+
+  # Experiment
+  num_iterations: 30_000
+  log_freq: 1000
+  eval_freq: 5000
+  save_freq: 5_000
+  torch_deterministic: True
+  save_backup_ckpts: True
+
+logger:
+  log_dir: ~/GeoHAT/train_logs
+  last_log_step: 0
+  
+  tensorboard: True
+  wandb: False
+
+model_ckpt: null
+model_path: ~/GeoHAT/train_logs/ckpts
+tensorboard_dir: ~/GeoHAT/train_logs/tensorboard
+
+task: pick_013_apple
+proprio_dim: 31
